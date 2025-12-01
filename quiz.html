@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Quiz - BizGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #0f172a;">
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html" style="color:inherit;"><i class="fas fa-shield-alt"></i> BizGuard</a></div>
+            <ul class="nav-links">
+                <li><a href="scams.html">Common Scams</a></li>
+                <li><a href="quiz.html">Safety Quiz</a></li>
+                <li><a href="prevention.html">Prevention</a></li>
+                <li><a href="report.html" class="nav-item-danger"><i class="fas fa-exclamation-triangle"></i> Report Scam</a></li>
+                <li><a href="alerts.html" class="nav-btn">Get Alerts</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" style="min-height: 85vh; display:flex; align-items:center; justify-content:center;">
+        <div class="container">
+            <div class="quiz-wrapper">
+                <div class="quiz-header" id="quiz-header">
+                    <div class="progress-text">Question <span id="current-q">1</span> / <span id="total-q">3</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+                </div>
+                <div id="quiz-card">
+                    <h2 id="question-text" class="question-text">Loading...</h2>
+                    <div id="options-container" class="options-grid"></div>
+                    <div id="explanation" class="explanation-box" style="display:none;">
+                        <h4 id="exp-title"></h4><p id="exp-text"></p>
+                        <button onclick="nextQuestion()" class="btn btn-primary btn-next">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div id="result-card" style="display:none; text-align:center;">
+                    <div class="score-circle" id="score-circle-content"></div>
+                    <h2 id="result-title"></h2>
+                    <p id="result-msg" style="color:#64748b; margin-bottom:30px;"></p>
+                    <div class="result-actions">
+                        <button onclick="restartQuiz()" class="btn btn-outline" style="border-color:#3b82f6; color:#3b82f6;"><i class="fas fa-redo"></i> Try Again</button>
+                        <a href="prevention.html" class="btn btn-primary">View SOP</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const questions = [
+            {
+                question: "A 'Teacher' calls to place a huge order but insists you buy materials from a specific supplier they recommended.",
+                options: [
+                    { text: "Accept the order, it's a big deal", correct: false },
+                    { text: "Refuse. Never buy from directed suppliers", correct: true },
+                    { text: "Ask for a deposit via WhatsApp", correct: false }
+                ],
+                explanation: "Correct! This is a typical 'Fake Bulk Order' scam. The 'supplier' is also the scammer."
+            },
+            {
+                question: "You receive an urgent email from your 'CEO' asking for a wire transfer to a new bank account.",
+                options: [
+                    { text: "Call the CEO to verify", correct: true },
+                    { text: "Transfer immediately", correct: false },
+                    { text: "Reply via email to ask why", correct: false }
+                ],
+                explanation: "Correct! Always verify urgent money requests via a second channel (voice call)."
+            },
+            {
+                question: "A government official emails you from 'ministry-sg@gmail.com'.",
+                options: [
+                    { text: "Trust it, they are the government", correct: false },
+                    { text: "Be suspicious. Official emails end in .gov.sg", correct: true },
+                    { text: "Click the link in the email", correct: false }
+                ],
+                explanation: "Correct! Singapore government agencies strictly use official domains (e.g., .gov.sg, .edu.sg)."
+            }
+        ];
+        // ... (Remaining JS logic same as before) ...
+        let currentQuestion = 0; let score = 0;
+        document.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('total-q').innerText=questions.length; loadQuestion(); });
+        function loadQuestion(){ const q=questions[currentQuestion]; document.getElementById('question-text').innerText=q.question; document.getElementById('current-q').innerText=currentQuestion+1; document.getElementById('progress-fill').style.width=((currentQuestion)/questions.length)*100+"%"; const c=document.getElementById('options-container'); c.innerHTML=''; q.options.forEach(o=>{ const b=document.createElement('button'); b.innerText=o.text; b.className='quiz-option'; b.onclick=()=>selectAnswer(b,o.correct); c.appendChild(b); }); document.getElementById('explanation').style.display='none'; }
+        function selectAnswer(b,c){ document.querySelectorAll('.quiz-option').forEach(x=>x.disabled=true); const ex=document.getElementById('explanation'); ex.style.display='block'; document.getElementById('exp-text').innerText=questions[currentQuestion].explanation; if(c){b.classList.add('correct'); document.getElementById('exp-title').innerText="✅ Correct!"; document.getElementById('exp-title').style.color="#10b981"; score++;}else{b.classList.add('wrong'); document.getElementById('exp-title').innerText="❌ Incorrect"; document.getElementById('exp-title').style.color="#ef4444";} }
+        function nextQuestion(){ currentQuestion++; if(currentQuestion<questions.length)loadQuestion(); else showResults(); }
+        function showResults(){ document.getElementById('quiz-card').style.display='none'; document.getElementById('quiz-header').style.display='none'; document.getElementById('result-card').style.display='block'; document.getElementById('progress-fill').style.width="100%"; const s=Math.round((score/questions.length)*100); const sc=document.getElementById('score-circle-content'); const t=document.getElementById('result-title'); if(s===100){sc.style.background="#10b981"; sc.innerHTML=`<i class="fas fa-smile-beam emoji-icon"></i><div class="score-text">${s}%</div>`; t.innerText="Expert! 🛡️"; t.style.color="#10b981"; document.getElementById('result-msg').innerText="You know your stuff!";}else{sc.style.background="#ef4444"; sc.innerHTML=`<i class="fas fa-frown-open emoji-icon"></i><div class="score-text">${s}%</div>`; t.innerText="Be Careful! 🚨"; t.style.color="#ef4444"; document.getElementById('result-msg').innerText="Review the SOPs.";} }
+        function restartQuiz(){ currentQuestion=0; score=0; document.getElementById('result-card').style.display='none'; document.getElementById('quiz-card').style.display='block'; document.getElementById('quiz-header').style.display='block'; document.getElementById('score-circle-content').style.background="var(--accent)"; loadQuestion(); }
+    </script>
+</body>
+</html>
+<a href="tel:18007226688" class="panic-btn" title="Call Anti-Scam Hotline">
+    <i class="fas fa-phone-alt"></i> Help!
+</a>
+<div class="panic-btn" onclick="togglePanicModal()">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>HELP!</span>
+</div>
+
+<div id="panicModal" class="panic-modal-overlay">
+    <div class="panic-modal-content">
+        <div class="panic-header">
+            <h2>🚨 Emergency Response Plan</h2>
+            <button onclick="togglePanicModal()" class="close-panic">&times;</button>
+        </div>
+        
+        <div class="panic-body">
+            <p class="panic-intro">If you just sent money to a scammer, act <strong>IMMEDIATELY</strong> in this order:</p>
+            
+            <div class="panic-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Activate Bank "Kill Switch"</h4>
+                    <p>Freeze your accounts immediately via your Banking App or call:</p>
+                    <div class="bank-buttons">
+                        <a href="tel:18003396963" class="btn-bank dbs">DBS/POSB (1800-339-6963)</a>
+                        <a href="tel:18003633333" class="btn-bank ocbc">OCBC (1800-363-3333)</a>
+                        <a href="tel:18002222121" class="btn-bank uob">UOB (1800-222-2121)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Call Anti-Scam Centre</h4>
+                    <p>Get official advice from Singapore Police Force.</p>
+                    <a href="tel:18007226688" class="btn-police"><i class="fas fa-phone-alt"></i> Call 1800-722-6688</a>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Do Not Delete Chat!</h4>
+                    <p>Take screenshots of <strong>WhatsApp/Emails</strong>, phone numbers, and transaction receipts immediately.</p>
+                </div>
+            </div>
+
+        </div>
+        <div class="panic-footer">
+            <a href="https://eservices.police.gov.sg/content/policehubhome/homepage/police-report.html" target="_blank" class="btn-report-online">File Police Report Online &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePanicModal() {
+        const modal = document.getElementById('panicModal');
+        // 切换显示状态
+        if (modal.style.display === 'flex') {
+            modal.style.display = 'none';
+        } else {
+            modal.style.display = 'flex';
+        }
+    }
+</script>

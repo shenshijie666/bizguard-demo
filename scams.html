@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat DB - BizGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray">
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html" style="color:inherit;"><i class="fas fa-shield-alt"></i> BizGuard</a></div>
+            <ul class="nav-links">
+                <li><a href="scams.html">Common Scams</a></li>
+                <li><a href="quiz.html">Safety Quiz</a></li>
+                <li><a href="prevention.html">Prevention</a></li>
+                <li><a href="report.html" class="nav-item-danger"><i class="fas fa-exclamation-triangle"></i> Report Scam</a></li>
+                <li><a href="alerts.html" class="nav-btn">Get Alerts</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="scam-hero">
+        <div class="container text-center">
+            <h1>Threat Database</h1>
+            <p>Identifying the latest scams targeting Singapore SMEs.</p>
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterScams('all')">All Threats</button>
+                <button class="filter-btn" onclick="filterScams('impersonation')">🎭 Impersonation</button>
+                <button class="filter-btn" onclick="filterScams('finance')">💰 Financial</button>
+                <button class="filter-btn" onclick="filterScams('email')">📧 Email</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="scams-grid-advanced" id="scamsGrid">
+                
+                <div class="scam-card-adv" data-category="impersonation">
+                    <div class="card-top-border border-red"></div>
+                    <div class="card-header">
+                        <div class="icon-wrap bg-red-light"><i class="fas fa-school text-red"></i></div>
+                        <span class="severity-badge badge-high">Trending</span>
+                    </div>
+                    <h3>Fake Bulk Orders</h3>
+                    <p class="scam-desc">Scammers impersonate <strong>Teachers (MOE)</strong> or Gov staff, placing huge orders. They insist you buy materials from a specific "authorized supplier" (who is also the scammer).</p>
+                    <div class="red-flags-box">
+                        <h5>🚩 Red Flags:</h5>
+                        <ul>
+                            <li>Caller claims to be from a local school.</li>
+                            <li>Insists on a specific 3rd-party supplier.</li>
+                            <li>Urgent request ("Need for event tomorrow").</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scam-card-adv" data-category="email">
+                    <div class="card-top-border border-red"></div>
+                    <div class="card-header">
+                        <div class="icon-wrap bg-red-light"><i class="fas fa-user-tie text-red"></i></div>
+                        <span class="severity-badge badge-high">Critical</span>
+                    </div>
+                    <h3>CEO Fraud (BEC)</h3>
+                    <p class="scam-desc">Impersonating executives to request urgent wire transfers to new bank accounts.</p>
+                </div>
+
+                <div class="scam-card-adv" data-category="finance">
+                    <div class="card-top-border border-orange"></div>
+                    <div class="card-header">
+                        <div class="icon-wrap bg-orange-light"><i class="fas fa-file-invoice-dollar text-orange"></i></div>
+                        <span class="severity-badge badge-medium">Medium</span>
+                    </div>
+                    <h3>Invoice Fraud</h3>
+                    <p class="scam-desc">Fake bills for "Web Hosting" or "Directory Listings" sent to accounting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer><div class="container">&copy; 2025 BizGuard Prevention.</div></footer>
+
+    <script>
+        function filterScams(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            const cards = document.querySelectorAll('.scam-card-adv');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+<a href="tel:18007226688" class="panic-btn" title="Call Anti-Scam Hotline">
+    <i class="fas fa-phone-alt"></i> Help!
+</a>
+<div class="panic-btn" onclick="togglePanicModal()">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>HELP!</span>
+</div>
+
+<div id="panicModal" class="panic-modal-overlay">
+    <div class="panic-modal-content">
+        <div class="panic-header">
+            <h2>🚨 Emergency Response Plan</h2>
+            <button onclick="togglePanicModal()" class="close-panic">&times;</button>
+        </div>
+        
+        <div class="panic-body">
+            <p class="panic-intro">If you just sent money to a scammer, act <strong>IMMEDIATELY</strong> in this order:</p>
+            
+            <div class="panic-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Activate Bank "Kill Switch"</h4>
+                    <p>Freeze your accounts immediately via your Banking App or call:</p>
+                    <div class="bank-buttons">
+                        <a href="tel:18003396963" class="btn-bank dbs">DBS/POSB (1800-339-6963)</a>
+                        <a href="tel:18003633333" class="btn-bank ocbc">OCBC (1800-363-3333)</a>
+                        <a href="tel:18002222121" class="btn-bank uob">UOB (1800-222-2121)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Call Anti-Scam Centre</h4>
+                    <p>Get official advice from Singapore Police Force.</p>
+                    <a href="tel:18007226688" class="btn-police"><i class="fas fa-phone-alt"></i> Call 1800-722-6688</a>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Do Not Delete Chat!</h4>
+                    <p>Take screenshots of <strong>WhatsApp/Emails</strong>, phone numbers, and transaction receipts immediately.</p>
+                </div>
+            </div>
+
+        </div>
+        <div class="panic-footer">
+            <a href="https://eservices.police.gov.sg/content/policehubhome/homepage/police-report.html" target="_blank" class="btn-report-online">File Police Report Online &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePanicModal() {
+        const modal = document.getElementById('panicModal');
+        // 切换显示状态
+        if (modal.style.display === 'flex') {
+            modal.style.display = 'none';
+        } else {
+            modal.style.display = 'flex';
+        }
+    }
+</script>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prevention - BizGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html" style="color:inherit;"><i class="fas fa-shield-alt"></i> BizGuard</a></div>
+            <ul class="nav-links">
+                <li><a href="scams.html">Common Scams</a></li>
+                <li><a href="quiz.html">Safety Quiz</a></li>
+                <li><a href="prevention.html">Prevention</a></li>
+                <li><a href="report.html" class="nav-item-danger"><i class="fas fa-exclamation-triangle"></i> Report Scam</a></li>
+                <li><a href="alerts.html" class="nav-btn">Get Alerts</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Proposal: Standard Operating Procedure (SOP)</h2>
+            <p style="text-align:center; color:#64748b; margin-bottom:40px;">To rebuild trust and prevent bulk order scams, adopt this verification policy.</p>
+            <div class="checklist-grid">
+                <div class="check-item">
+                    <i class="fas fa-id-badge check-icon"></i>
+                    <div>
+                        <h4>Verify Identity Officially</h4>
+                        <p>If a "Teacher" calls, hang up. Call the school's general office number (found on official website) to verify.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <i class="fas fa-ban check-icon"></i>
+                    <div>
+                        <h4>Reject "Directed" Suppliers</h4>
+                        <p><strong>Policy:</strong> Never purchase stock from a 3rd-party supplier introduced by the client just to fulfill their order.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <i class="fas fa-file-signature check-icon"></i>
+                    <div>
+                        <h4>Official Purchase Orders (PO)</h4>
+                        <p>Gov agencies strictly use official emails (e.g., .edu.sg, .gov.sg). Never accept orders via WhatsApp.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <i class="fas fa-hand-holding-usd check-icon"></i>
+                    <div>
+                        <h4>No Deposit, No Order</h4>
+                        <p>For large orders from new clients, enforce a "No Deposit, No Order" policy, regardless of identity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-ai">
+        <div class="container">
+            <div class="ai-wrapper">
+                <div class="ai-header">
+                    <div class="ai-icon"><i class="fas fa-brain"></i></div>
+                    <div class="ai-title"><h3>AI Risk Analyzer</h3><p>Powered by SmartLogic™ v3.0</p></div>
+                </div>
+                <div class="chat-window" id="chatWindow">
+                    <div class="message bot-message">
+                        <div class="message-content">Hello. I can help verify suspicious messages. Paste the text here. <br>E.g. "I am a teacher from XYZ School..."</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="userInput" placeholder="Paste suspicious text here..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()" class="btn-send"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer><div class="container">&copy; 2025 BizGuard Prevention.</div></footer>
+
+    <script>
+        const chatWindow = document.getElementById('chatWindow');
+        const userInput = document.getElementById('userInput');
+        let isTyping = false;
+
+        function handleKeyPress(e) { if (e.key === 'Enter' && !isTyping) sendMessage(); }
+
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+            addMessage(text, 'user-message');
+            userInput.value = '';
+            isTyping = true;
+            const loadingId = showTypingIndicator();
+            setTimeout(() => {
+                removeTypingIndicator(loadingId);
+                const analysis = analyzeHeuristics(text);
+                typeWriterEffect(analysis.text, analysis.riskClass);
+            }, 1000);
+        }
+
+        function analyzeHeuristics(input) {
+            const text = input.toLowerCase();
+            let score = 0;
+            let triggers = [];
+
+            // SG Bulk Order Scam Keywords
+            const sgKeywords = ['moe', 'school', 'teacher', 'principal', 'bulk order', 'ministry', 'supplier'];
+            if (sgKeywords.some(w => text.includes(w))) { score += 2; triggers.push("Gov/School Impersonation"); }
+
+            const moneyKeywords = ['gift card', 'bitcoin', 'wire', 'transfer', 'deposit'];
+            if (moneyKeywords.some(w => text.includes(w))) { score += 2; triggers.push("Financial Request"); }
+
+            const urgentKeywords = ['asap', 'urgent', 'immediately', 'tomorrow'];
+            if (urgentKeywords.some(w => text.includes(w))) { score += 1; triggers.push("Urgency"); }
+
+            if (text.includes('gift card') || text.includes('bitcoin')) {
+                return { text: `🚨 <strong>CRITICAL RISK</strong><br>Legitimate businesses/schools NEVER ask for Gift Cards. Block sender.`, riskClass: 'risk-high' };
+            }
+
+            if (score >= 4) {
+                return { text: `🚨 <strong>HIGH RISK DETECTED</strong><br><strong>Triggers:</strong> ${triggers.join(' + ')}<br><br>Matches "Fake Bulk Order" scam pattern. Call the school's general office to verify.`, riskClass: 'risk-high' };
+            }
+            if (score >= 2) {
+                return { text: `⚠️ <strong>CAUTION</strong><br>Suspicious terms detected. Ensure you are not buying from a supplier *they* recommended.`, riskClass: 'risk-medium' };
+            }
+            return { text: `ℹ️ <strong>INFO</strong><br>No specific threats found, but always follow SOPs for new clients.`, riskClass: 'risk-safe' };
+        }
+
+        function addMessage(html, c) { const d=document.createElement('div'); d.className=`message ${c}`; d.innerHTML=`<div class="message-content">${html}</div>`; chatWindow.appendChild(d); chatWindow.scrollTop=chatWindow.scrollHeight; }
+        function showTypingIndicator() { const id='l-'+Date.now(); const d=document.createElement('div'); d.className='message bot-message'; d.id=id; d.innerHTML=`<div class="message-content typing-indicator"><span></span><span></span><span></span></div>`; chatWindow.appendChild(d); chatWindow.scrollTop=chatWindow.scrollHeight; return id; }
+        function removeTypingIndicator(id) { const e=document.getElementById(id); if(e)e.remove(); }
+        function typeWriterEffect(h, r) { const d=document.createElement('div'); d.className='message bot-message'; const c=document.createElement('div'); c.className=`message-content ${r}`; d.appendChild(c); chatWindow.appendChild(d); c.innerHTML=h; c.style.opacity=0; c.style.transition="opacity 0.5s"; requestAnimationFrame(()=>{c.style.opacity=1; chatWindow.scrollTop=chatWindow.scrollHeight; isTyping=false;}); }
+    </script>
+</body>
+</html>
+<a href="tel:18007226688" class="panic-btn" title="Call Anti-Scam Hotline">
+    <i class="fas fa-phone-alt"></i> Help!
+</a>
+<div class="panic-btn" onclick="togglePanicModal()">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>HELP!</span>
+</div>
+
+<div id="panicModal" class="panic-modal-overlay">
+    <div class="panic-modal-content">
+        <div class="panic-header">
+            <h2>🚨 Emergency Response Plan</h2>
+            <button onclick="togglePanicModal()" class="close-panic">&times;</button>
+        </div>
+        
+        <div class="panic-body">
+            <p class="panic-intro">If you just sent money to a scammer, act <strong>IMMEDIATELY</strong> in this order:</p>
+            
+            <div class="panic-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Activate Bank "Kill Switch"</h4>
+                    <p>Freeze your accounts immediately via your Banking App or call:</p>
+                    <div class="bank-buttons">
+                        <a href="tel:18003396963" class="btn-bank dbs">DBS/POSB (1800-339-6963)</a>
+                        <a href="tel:18003633333" class="btn-bank ocbc">OCBC (1800-363-3333)</a>
+                        <a href="tel:18002222121" class="btn-bank uob">UOB (1800-222-2121)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Call Anti-Scam Centre</h4>
+                    <p>Get official advice from Singapore Police Force.</p>
+                    <a href="tel:18007226688" class="btn-police"><i class="fas fa-phone-alt"></i> Call 1800-722-6688</a>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Do Not Delete Chat!</h4>
+                    <p>Take screenshots of <strong>WhatsApp/Emails</strong>, phone numbers, and transaction receipts immediately.</p>
+                </div>
+            </div>
+
+        </div>
+        <div class="panic-footer">
+            <a href="https://eservices.police.gov.sg/content/policehubhome/homepage/police-report.html" target="_blank" class="btn-report-online">File Police Report Online &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePanicModal() {
+        const modal = document.getElementById('panicModal');
+        // 切换显示状态
+        if (modal.style.display === 'flex') {
+            modal.style.display = 'none';
+        } else {
+            modal.style.display = 'flex';
+        }
+    }
+</script>

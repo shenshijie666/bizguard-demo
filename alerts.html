@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Alerts - BizGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-page">
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html" style="color:inherit;"><i class="fas fa-shield-alt"></i> BizGuard</a></div>
+            <ul class="nav-links">
+                <li><a href="scams.html">Common Scams</a></li>
+                <li><a href="quiz.html">Safety Quiz</a></li>
+                <li><a href="prevention.html">Prevention</a></li>
+                <li><a href="report.html" class="nav-item-danger"><i class="fas fa-exclamation-triangle"></i> Report Scam</a></li>
+                <li><a href="alerts.html" class="nav-btn">Get Alerts</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section alert-section">
+        <div class="container">
+            <div class="alert-grid-layout">
+                <div class="alert-content">
+                    <span class="badge-new">⚡ Live Updates</span>
+                    <h1>Stay Ahead of Fake Order Scams.</h1>
+                    <p class="subtitle">Scammers impersonating schools change numbers daily. Get real-time alerts on new tactics.</p>
+                    <div class="subscribe-card">
+                        <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+                            <div class="input-group"><label>Work Email</label><div class="input-wrapper"><i class="fas fa-envelope input-icon"></i><input type="email" placeholder="name@company.com" required></div></div>
+                            <div class="input-group"><label>Industry</label><div class="input-wrapper"><i class="fas fa-building input-icon"></i><select style="width:100%; padding-left:45px;"><option>F&B / Catering</option><option>Retail</option><option>Construction</option></select></div></div>
+                            <button type="submit" class="btn btn-primary btn-block">Subscribe Free</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="alert-visuals">
+                    <h3 style="color:#64748b; margin-bottom:20px; font-size:0.9rem; text-transform:uppercase;">Recent Alerts</h3>
+                    <div class="mock-alert-card danger-card">
+                        <div class="alert-icon-box"><i class="fas fa-school"></i></div>
+                        <div class="alert-details">
+                            <div class="alert-meta"><span class="tag-red">Critical</span><span class="time">1 hour ago</span></div>
+                            <h4>Impersonating "Nan Chiau High"</h4>
+                            <p>Scammers calling F&B outlets placing large orders for staff events.</p>
+                        </div>
+                    </div>
+                    <div class="mock-alert-card warning-card">
+                        <div class="alert-icon-box warning"><i class="fas fa-box"></i></div>
+                        <div class="alert-details">
+                            <div class="alert-meta"><span class="tag-orange">Trending</span><span class="time">Yesterday</span></div>
+                            <h4>Fake Supplier "Paint & Co"</h4>
+                            <p>Scammers directing contractors to buy paint from this fake website.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer><div class="container">&copy; 2025 BizGuard Prevention.</div></footer>
+</body>
+</html>
+<a href="tel:18007226688" class="panic-btn" title="Call Anti-Scam Hotline">
+    <i class="fas fa-phone-alt"></i> Help!
+</a>
+<div class="panic-btn" onclick="togglePanicModal()">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>HELP!</span>
+</div>
+
+<div id="panicModal" class="panic-modal-overlay">
+    <div class="panic-modal-content">
+        <div class="panic-header">
+            <h2>🚨 Emergency Response Plan</h2>
+            <button onclick="togglePanicModal()" class="close-panic">&times;</button>
+        </div>
+        
+        <div class="panic-body">
+            <p class="panic-intro">If you just sent money to a scammer, act <strong>IMMEDIATELY</strong> in this order:</p>
+            
+            <div class="panic-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Activate Bank "Kill Switch"</h4>
+                    <p>Freeze your accounts immediately via your Banking App or call:</p>
+                    <div class="bank-buttons">
+                        <a href="tel:18003396963" class="btn-bank dbs">DBS/POSB (1800-339-6963)</a>
+                        <a href="tel:18003633333" class="btn-bank ocbc">OCBC (1800-363-3333)</a>
+                        <a href="tel:18002222121" class="btn-bank uob">UOB (1800-222-2121)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Call Anti-Scam Centre</h4>
+                    <p>Get official advice from Singapore Police Force.</p>
+                    <a href="tel:18007226688" class="btn-police"><i class="fas fa-phone-alt"></i> Call 1800-722-6688</a>
+                </div>
+            </div>
+
+            <div class="panic-step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Do Not Delete Chat!</h4>
+                    <p>Take screenshots of <strong>WhatsApp/Emails</strong>, phone numbers, and transaction receipts immediately.</p>
+                </div>
+            </div>
+
+        </div>
+        <div class="panic-footer">
+            <a href="https://eservices.police.gov.sg/content/policehubhome/homepage/police-report.html" target="_blank" class="btn-report-online">File Police Report Online &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePanicModal() {
+        const modal = document.getElementById('panicModal');
+        // 切换显示状态
+        if (modal.style.display === 'flex') {
+            modal.style.display = 'none';
+        } else {
+            modal.style.display = 'flex';
+        }
+    }
+</script>
